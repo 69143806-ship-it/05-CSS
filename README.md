@@ -56,7 +56,7 @@ html
 CSS ตกแต่งหัวข้อที่กดได้ด้วย .card summary และเปลี่ยนสีเมื่อเปิดอยู่ด้วย .card details[open] summary
 
 ## 4. รูปภาพในการ์ด
-รูปอยู่ในโฟลเดอร์ images/ เรียกด้วย <img src="images/ชื่อไฟล์.jpg"> แล้วจัดด้วย CSS  
+รูปอยู่ในโฟลเดอร์ images/ เรียกด้วย ```<img src="images/ชื่อไฟล์.jpg">``` แล้วจัดด้วย CSS  
 ```
 .photo ใช้ aspect-ratio: 16 / 10 ให้กรอบรูปสัดส่วนเท่ากันทุกการ์ด  
 .photo img ใช้ object-fit: cover ตัดรูปให้เต็มกรอบโดยไม่บิดสัดส่วน  

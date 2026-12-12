@@ -1,0 +1,267 @@
+/* ==========================================================
+   styles.css — External CSS ของเว็บวัดเชียงใหม่ (Work 05)
+   ========================================================== */
+
+/* 1) Universal selector: ใช้กับทุกองค์ประกอบ
+      box-sizing ทำให้ width รวม padding และ border ไว้แล้ว */
+* {
+  box-sizing: border-box;
+}
+
+/* 2) ตัวแปรสี (ใช้ได้ทั้งเว็บ) — ใช้สีครบ 4 รูปแบบตามสไลด์ */
+:root {
+  --ink: #1b2142;                  /* HEX */
+  --ink-light: rgb(42, 49, 96);    /* RGB */
+  --gold: hsl(38, 62%, 55%);       /* HSL */
+  --gold-dark: #8a6420;
+  --red: #8c2f2b;
+  --jade: #2f6b5e;
+  --paper: #eceee9;
+  --card: #fbfbf8;
+  --text: #23263a;
+  --muted: #5c6074;
+  --line: #d5d8d0;
+  --serif: "Noto Serif Thai", Georgia, serif;
+  --sans: "Sarabun", Tahoma, Arial, sans-serif;
+}
+
+/* 3) Type selector: เลือกตามชื่อแท็ก */
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text);
+  background-color: var(--paper);
+}
+
+/* 4) Grouping selector: เลือกหลายแท็กพร้อมกัน */
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* ---------- ส่วนหัว (ID selector) ---------- */
+#hero {
+  text-align: center;
+  color: #f5efe0;
+  padding: 1.5rem 1.25rem 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #141a3a 0%, var(--ink-light) 55%, #7a4a4a 88%, #c98a4e 100%);
+}
+
+#hero h1 {
+  font-size: 3.6rem;
+  font-weight: 800;
+  margin-top: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+#hero p {
+  max-width: 34rem;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: #e4dcc8;
+}
+
+/* 5) Descendant selector: <a> ที่อยู่ใน <nav> + Flexbox จัดเมนูเป็นแถว */
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #f5efe0;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  border-bottom-color: var(--gold);
+}
+
+/* เจดีย์ SVG */
+.chedi {
+  display: block;
+  width: 300px;
+  max-width: 70%;
+  height: auto;
+  margin: 2.5rem auto 0;
+}
+.gold      { fill: var(--gold); }
+.gold-dark { fill: #b8862f; }
+
+/* ---------- รายการวัด ---------- */
+#temples {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+#temples > h2 {
+  font-size: 2rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+/* Grid: การ์ดวัดเรียงเป็นแถวและคอลัมน์ ปรับจำนวนคอลัมน์ตามความกว้างจอ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.5rem;
+}
+
+/* Class selector + Box Model: content / padding / border / margin */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-top-width: 8px;
+  border-radius: 6px 6px 22px 6px;
+  padding: 1.25rem 1.4rem 1.5rem;
+  margin: 0;
+}
+
+/* ใช้หลาย class ได้: .card + .doi / .city / .around กำหนดสีขอบบนต่างกัน */
+.doi    { border-top-color: var(--jade); }
+.city   { border-top-color: var(--red); }
+.around { border-top-color: var(--gold); }
+
+.card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0.5rem 0 0;
+}
+
+.card .area {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  background-color: var(--ink);
+  border-radius: 999px;
+}
+
+.card .en {
+  margin-top: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.card dl {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.98rem;
+}
+.card dt { font-weight: 600; color: var(--gold-dark); white-space: nowrap; }
+.card dd { margin: 0; }
+
+/* ปุ่มกดแสดง/ซ่อน: <details> กับ <summary> เบราว์เซอร์ทำงานให้เอง ไม่ต้องใช้ JavaScript */
+.card details {
+  margin-top: 0.9rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--line);
+}
+
+.card summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--gold-dark);
+  padding: 0.2rem 0;
+}
+
+.card summary:hover {
+  color: var(--red);
+}
+
+/* เมื่อเปิดอยู่ (มี attribute open) ให้ตัวหนังสือเข้มขึ้น */
+.card details[open] summary {
+  color: var(--ink);
+}
+
+.card:hover {
+  border-color: var(--gold);
+}
+
+/* ---------- รูปวัด ---------- */
+/* ใช้ margin ติดลบให้รูปเต็มความกว้างการ์ด (ชนขอบซ้าย-ขวา ไม่เหลือ padding) */
+.photo {
+  position: relative;
+  margin: -1.25rem -1.4rem 1rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--ink), var(--ink-light));  /* สีสำรองกรณีรูปยังไม่มา */
+}
+
+.doi .photo    { background: linear-gradient(135deg, var(--ink), var(--jade)); }
+.city .photo   { background: linear-gradient(135deg, var(--red), var(--gold)); }
+.around .photo { background: linear-gradient(135deg, var(--ink-light), var(--red)); }
+
+.photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* ตัดภาพให้เต็มกรอบโดยไม่บิดสัดส่วน */
+  color: #fff;                /* สีข้อความ alt ถ้ารูปโหลดไม่ขึ้น */
+  font-size: 0.9rem;
+}
+
+.card:hover .photo img {
+  transform: scale(1.04);
+  transition: transform 0.4s;
+}
+
+/* ---------- มารยาทในวัด ---------- */
+#manners {
+  background-color: var(--ink);
+  color: #e8e4d6;
+  padding: 3rem 1.25rem;
+}
+
+#manners h2 {
+  max-width: 68rem;
+  margin: 0 auto 1rem;
+  font-size: 1.7rem;
+  color: var(--gold);
+}
+
+#manners ul {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-left: 2.2rem;
+}
+
+#manners li {
+  max-width: 40rem;
+  margin-bottom: 0.4rem;
+}
+
+footer {
+  padding: 1.5rem 1.25rem 2.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---------- จอเล็ก (มือถือ) ---------- */
+@media (max-width: 520px) {
+  #hero h1 { font-size: 2.6rem; }
+  nav { justify-content: center; }
+  .cards { grid-template-columns: 1fr; }
+}
